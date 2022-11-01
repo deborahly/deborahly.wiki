@@ -1,7 +1,10 @@
-### History
+## Overview
+
+
+## History
 * 2013: React comes out, developed by Facebook as a solution to organize JavaScript code better
 
-### Principles
+## Principles
 * **Don’t touch the DOM. I’ll do it**: using only JavaScript we manipulate the DOM directly, by specifying each step the computer must take to accomplish the goal, therefore using an **imperative programming** approach; on the other hand, React offers a **declarative programming** approach to create web applications, where we only have to say how we want our page to look like, and it will take care of the DOM manipulation.
 
 * **Build websites like Lego blocks**: React is structured around the concept of using small components (plain-old JavaScript functions), components inside components, and reusable components, even across different applications.
@@ -10,7 +13,24 @@
 
 * **I’m just the UI, the rest is up to you**: the virtual DOM provided by React can be reused to make applications in other devices, since it only concerns the UI, regardless of what other technologies we use to create the whole app.
 
-### Basics
-* **react-dom** is the React library to build web applications, in comparison with react-native, for building mobile applications; other libraries exist focused on a given device/platform
-* **webpack** (compiles all source files into optimized distribution files) and babbel (compiles to a basic JS version, in order for the code to be supported by all browsers) are libraries automatically integrated in React; when we call the build script, we leverage both webpack and babbel to ship our code
+## Basics
+* In addition to JavaScript, React uses JSX, a syntax extension to JavaScript (JavaScript with more functionalities), used to describe what the UI should look like, merging rendering logic with other UI logic; it looks like this: 
+```
+const name = 'Malu';
+const element = <h1>Hello, {name}</h1>;
+```
+* **react-dom** is the React library to build web applications, in comparison with react-native, for building mobile applications; other libraries exist focused on a given device/platform.
+* React automatically integrates **webpack** (which compresses all source files into optimized distribution files) and **babbel** (which transcompiles all the code to a basic, more widely supported JavaScript version); that means that, when we call the *build* script, we leverage both webpack and babbel to ship our code.
+* The *eject* command reveals files that React keep underneath the hood, if someone ever needs to change their configuration; in 99% of the cases though you will not need to change anything; so using this command should be avoided.
+
+
+## Structure
+* The App component encompasses our entire React application.
+* React is all about components; we can think of components as self-contained pieces of code that return a visual UI representation, which will then return the actual intended HTML rendered on the page.
+* Components can be written as **classes** or **functions**; both determines what and how we want our page to be rendered, with some slightly differences between them.
+
+## Rendering
+* React only updates the DOM when there is a **new object created** (updating an object will not ; we can create a new object from scratch using
+	
+
 
