@@ -15,7 +15,7 @@
 
 ## Basics
 * In addition to JavaScript, React uses JSX, a syntax extension to JavaScript (JavaScript with more functionalities), used to describe what the UI should look like, merging rendering logic with other UI logic; it looks like this: 
-```
+```javascript
 const name = 'Malu';
 const element = <h1>Hello, {name}</h1>;
 ```
