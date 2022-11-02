@@ -25,7 +25,13 @@ const element = <h1>Hello, {name}</h1>
 
 ## Rendering logic
 * React only updates the DOM when there is a **new object created** (updating an object will not cause the same effect); using *setState()*, for example, creates a new object for the local state.
+* React runs the entire functional component every time there is the need to re-render the UI, usually by checking if the setState() function was called passing a new value to a state. 
 * Some functions are recommended to be called just after a component is rendered on the page, such as functions to make an API request; using class components, we can define those functions inside the built-in method *componentDidMount()*, invoked immediately after a component is mounted (inserted into the tree).
+* Making a DOM modification (reflow) is considered very computationally expensive; to mitigate this cost, React generates the virtual DOM, where changes can be made way more effortlessly; once React sees there is a difference between the virtual DOM snapshot (the reflection of the real DOM) and the virtual DOM copy (where changes are applicable), it will apply these differences in the real DOM.
+
+* When we use fetch to make requests to an API, it will always return a different array in memory; so, after each fetch return, the component will be re-rendered, the fetch request will be sent out again, and the application will be stuck in a loop; to avoid this situation, we encapsulate the fetch function using the *useEffect()* hook.
+* From React v.18 on, strict mode is doubling the rendering, to gain in precision. 
+
 
 ## Structure
 * React is all about components; we can think of components as self-contained pieces of code that return a visual UI representation, which will then return the actual intended HTML rendered on the page.
@@ -34,7 +40,7 @@ const element = <h1>Hello, {name}</h1>
 * A component can never return two or more sibling HTML elements, it is constrained to one single parent HTML element.
 * Components can be written as **classes** or **functions**; both determines what and how we want our page to be rendered, with some slightly differences between them.
 ### Class components
-* We can pass **props** to a class component; they are comparable to arguments in functional components; a prop is a key-value pair that we can access by writing *this.props*.
+* We can pass **props** to a class component; a prop is a key-value pair that we can access by writing *this.props*.
 * Whenever the props change, the component will be re-rendered.
 * When we don’t write the *constructor()*, React runs it under the hood.
 * Class components rendering cycle:
@@ -47,7 +53,7 @@ const element = <h1>Hello, {name}</h1>
 
 ### Functional components
 * Functional components do not have *componentDidMount*, *componentDidUpdate* or *componentWillUnmount*, but they do follow the same rendering lifecycle of **mounting, updating and unmounting**.
-* A functional component takes arguments and returns a JSX piece of code; and like any regular function, it is executed from top to bottom.
+* A functional component takes props as the first argument and returns a JSX piece of code; and like any regular function, it is executed from top to bottom.
 
  
 
@@ -58,7 +64,7 @@ const element = <h1>Hello, {name}</h1>
 
 ## Hooks
 ### useState()
-* *useState()* gives us the ability to encapsulate local state in a functional component; each useState() hook gives us one state value and one function to set this value (setState()); so if we need multiple state values, we need multiple hooks to encapsulate them.
+* *useState()* gives us the ability to encapsulate local state in a functional component; each useState() hook gives us one state value and one function to set this value (setState()); so if we need multiple state values, we need multiple hooks to encapsulate them; example [here](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/routes/category/category.component.tsx#L25).
 ### setState()
 * *setState()* shallow merges the state with an update; this means React will change the state only for the keys we are updating, in a completely new object.
 * *setState()* will update a given key to any value we pass on, regardless of type; therefore, if we don’t want this behavior, we have to make sure to pass a value of the same type we have in the current state.
@@ -66,6 +72,11 @@ const element = <h1>Hello, {name}</h1>
 ```javascript
 setState(updater[, callback])
 ```
+### useEffect()
+* The callback function inside *useEffect()* will only be called if a dependency changed; if we leave the dependencies empty, the callback function will only be called once; example [here](https://github.com/deborahly/monster-database/blob/43a3d3e8aaae124b992605ad1b141ef763ba9dae/src/App.tsx#L23-L31).
+
+
+### Libraries
 
 ### Glossary
 * *Unmounting* means taking something out of the page.
