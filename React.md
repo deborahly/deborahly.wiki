@@ -66,6 +66,11 @@ const element = <h1>Hello, {name}</h1>
 * Contexts have two aspects: one is the actual storage aspect (the literal context), the other is the component aspect or the provider, that will wrap around all the components that need the data stored in our literal context.
 * Any component that is listening to the context data will get executed when this data is changed, since this change possibly reflects on the UI display; however, the real DOM might not change at all; that is because comparing the virtual DOM with the real DOM, if React sees nothing really changed in terms of UI display, the real DOM does not get re-rendered.
 * An *async stream* is a sequence of events of the same kind, with which we can interact using *listeners*.
+* A **listener** contains:
+    * **next**: (nextVal) => {do something with val}
+    * **error**: (error) => {do something with error}
+    * **complete**: () => {do something when finished}
+
 
 
 
