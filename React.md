@@ -35,9 +35,11 @@ const element = <h1>Hello, {name}</h1>
 
 ## Structure
 * React is all about components; we can think of components as self-contained pieces of code that return a visual UI representation, which will then return the actual intended HTML rendered on the page.
-* The components, when connected, create a tree-like structure, and they are executed top-down, from parent to children.
+* We can think about the components organized in a tree-like structure, where on the top we have the App component, and on the second level, the different routers of the app, so on and so forth; the components are executed top-down, from parent to children.
 * For components to be reusable, they have to be as generalized as possible; for achieving this, we want to create components that have ideally a single responsibility.
-* A component can never return two or more sibling HTML elements, it is constrained to one single parent HTML element.
+* A component can never return two or more sibling HTML elements, so it is constrained to one single HTML element in the first-level. When we need to create that element only to encapsulate others, we can utilize the Fragment tag; example [here](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/routes/categories-preview/categories-preview.component.tsx#L17-L29).
+* When we encapsulate a component in another component, the variables of the parent component will be accessible by the child component.
+
 * Components can be written as **classes** or **functions**; both determines what and how we want our page to be rendered, with some slightly differences between them.
 ### Class components
 * We can pass **props** to a class component; a prop is a key-value pair that we can access by writing *this.props*.
@@ -55,8 +57,25 @@ const element = <h1>Hello, {name}</h1>
 * Functional components do not have *componentDidMount*, *componentDidUpdate* or *componentWillUnmount*, but they do follow the same rendering lifecycle of **mounting, updating and unmounting**.
 * A functional component takes props as the first argument and returns a JSX piece of code; and like any regular function, it is executed from top to bottom.
 
- 
+## Data flow
+* Data is transferred between components by props.
+* In the components tree structure, when we need to pass a data from one branch to another, the only way to do it is by passing the data firstly to the closest common parent of the two branches; a data cannot flow from a sibling to another sibling.
+* *Prop drilling* is the situation where, in order to pass the data to a component that needs it, we have to pass it through every component along the way that only serves as traffic points.
+* The appropriate way for avoiding the prop drilling is to set the data in an external storage, from which any component in the app could request the data directly, and we do this by creating something called context.
+* A **context** is a component that wraps up other components, in order to make it possible for them to access a certain data; we can also think of contexts as storage places.
+* Contexts have two aspects: one is the actual storage aspect (the literal context), the other is the component aspect or the provider, that will wrap around all the components that need the data stored in our literal context.
+* Any component that is listening to the context data will get executed when this data is changed, since this change possibly reflects on the UI display; however, the real DOM might not change at all; that is because comparing the virtual DOM with the real DOM, if React sees nothing really changed in terms of UI display, the real DOM does not get re-rendered.
+* An *async stream* is a sequence of events of the same kind, with which we can interact using *listeners*.
 
+
+
+## Routes
+* We create route components separately to organize our routes.
+* Nesting routes:
+    * In order to render the nested route, the browser URL must match the nesting and the nested components paths.
+    * The nesting component will be rendered, along with the nested component.
+    * The nesting component must define where the nested component will be rendered.
+    * The components that are rendered more often should parent the ones that appear fewer times.
 
 
 ## JXS
@@ -75,10 +94,21 @@ setState(updater[, callback])
 ### useEffect()
 * The callback function inside *useEffect()* will only be called if a dependency changed; if we leave the dependencies empty, the callback function will only be called once; example [here](https://github.com/deborahly/monster-database/blob/43a3d3e8aaae124b992605ad1b141ef763ba9dae/src/App.tsx#L23-L31).
 
+### Best practices
+* It is best to keep the frontend code and the external servers code separately; this way, whenever the external servers configuration change, we can easily make the necessary adjustments only in one place (in its own util file, for example). 
 
-### Libraries
+### Tricks
+* To transform an asset into a component, do [this](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/components/cart-icon/cart-icon.component.tsx#L4).
+
+
+### Auxiliary libraries
+* **Paint Flashing** is a tool to visualize where React is reflowing (re-rendering).
+* **React Router** is a tool to control our routing.
+* **Firebase** is a library to host database.
+    * Firebase data hierarchy: *collection* (folder) → *document* (essentially JSON objects) → *data*.
+
 
 ### Glossary
-* *Unmounting* means taking something out of the page.
+* **Unmounting** means taking something out of the page.
 * **Pure function** means a function that always returns the same thing, given the same arguments; when the function depends on external variables that may change, it is not considered pure; also, it does not produce side effects, actions that change any variable outside of it.
 
