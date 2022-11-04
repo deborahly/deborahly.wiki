@@ -61,7 +61,7 @@ const element = <h1>Hello, {name}</h1>
 * Data is transferred between components by props.
 * In the components tree structure, when we need to pass a data from one branch to another, the only way to do it is by passing the data firstly to the closest common parent of the two branches; a data cannot flow from a sibling to another sibling.
 * *Prop drilling* is the situation where, in order to pass the data to a component that needs it, we have to pass it through every component along the way that only serves as traffic points.
-* The appropriate way for avoiding the prop drilling is to set the data in an external storage, from which any component in the app could request the data directly, and we do this by creating something called context.
+* The appropriate way for avoiding the prop drilling is to set the data in an external storage, from which any component in the app could request the data directly, and we do this by creating something called context, using React Context API.
 * A **context** is a component that wraps up other components, in order to make it possible for them to access a certain data; we can also think of contexts as storage places.
 * Contexts have two aspects: one is the actual storage aspect (the literal context), the other is the component aspect or the provider, that will wrap around all the components that need the data stored in our literal context.
 * Any component that is listening to the context data will get executed when this data is changed, since this change possibly reflects on the UI display; however, the real DOM might not change at all; that is because comparing the virtual DOM with the real DOM, if React sees nothing really changed in terms of UI display, the real DOM does not get re-rendered.
@@ -71,6 +71,16 @@ const element = <h1>Hello, {name}</h1>
     * **error**: (error) => {do something with error}
     * **complete**: () => {do something when finished}
 
+## State management
+* We can use setState() to update a state value; but we can also use something called *reducer*.
+* A **reducer** is an object that accepts two things, an action and the current state of the application, and return a new updated instance of the state.
+* We take out the most from using reducers when one update aims to modify multiple readable values inside of the state; a reducer returns an object with all the values modified in one shot; without using a reducer, we have to use multiple useEffect() hooks to achieve the same result.
+* With contexts we don’t have to wrap the entire application, but give data access only to some components in the application; although this might look more efficient, with larger applications it is better, more comprehensible to have a single global source of data for all components in an application.
+### Redux
+* **Redux Store** is a global state management with a different data flow, compared to using contexts; with contexts, first of all we can have multiple contexts co-existing (multiple sources of data), and secondly each component sends their action to a reducer independently, also receiving the new state back independently of one another; with Redux, the actions are dispatched together to all reducers; which update their state value (when applicable) and pass them to be consolidated in the Root Reducer; the new global state is then passed from the Root Reducer to all the components in a single event.  
+* Once we decide which strategy to use (Redux or Context API), we cannot mix both in the same app, because it will harm the comprehension of how the data is stored and managed and undermine the concept of “single source of truth”, on which Redux is based.
+* In Redux, **middlewares** are library helpers that run before an action hits the reducer; so, whenever you dispatch an action, before the action hits the reducer, it hits the middleware first.
+* A **selector function** is a function that will get back what you want from the state.
 
 
 
@@ -99,21 +109,54 @@ setState(updater[, callback])
 ### useEffect()
 * The callback function inside *useEffect()* will only be called if a dependency changed; if we leave the dependencies empty, the callback function will only be called once; example [here](https://github.com/deborahly/monster-database/blob/43a3d3e8aaae124b992605ad1b141ef763ba9dae/src/App.tsx#L23-L31).
 
-### Best practices
+## Styled-components
+* With the **styled-components** library, we can:
+    * Re-utilize the styles for a different HTML element.
+    * Reference one styled-component in another; however, there is no hoisting; the styled-component that is being referenced has to be declared before the styled-component that is referencing.
+    * Pass props to the styled-component, just the way we do with regular components.
+    * Separate nested styles, or keep them nested; it all depends on the styling strategy.
+
+
+## Best practices
 * It is best to keep the frontend code and the external servers code separately; this way, whenever the external servers configuration change, we can easily make the necessary adjustments only in one place (in its own util file, for example). 
+* If we have components that rely on fetch requests, we need to put some kind of safeguard in them, so that we only render the components if the data from the fetch request actually returns; example below:
+```javascript
+return (
+    <div className='category-container'>
+        {products &&
+            products.map(product => (
+              <ProductCard key={product.id} product={product} />
+        ))}
+    </div>
+);
+```
+* When we have an async function inside useEffect(), we have to await for its promise, but we don't wanna transform the useEffect() callback into an async function itself; instead, we create an async function inside the callback to wrap any other async function we need to execute, like below:
+```javascript
+useEffect(() => {
+    const getCategoriesMap = async () => {
+        const categoriesMap = await getCategoriesAndDocuments();
+        setCategoriesMap(categoriesMap);
+    };
+ 
+    getCategoriesMap();
+  }, []);
 
-### Tricks
+```
+
+## Tricks
 * To transform an asset into a component, do [this](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/components/cart-icon/cart-icon.component.tsx#L4).
+* To define a parameter inside a path, we use a semicolon and the parameter name, like [this](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/routes/shop/shop.component.tsx#L21).
+* When deploying with Netlify, the initial configuration does not know what to return when a route other than */* is being requested to the server, so the page crashes; with SPA, we need then to determine that Netlify web server must always return *index.html* on the file *_redirects*.
 
 
-### Auxiliary libraries
+## Auxiliary libraries
 * **Paint Flashing** is a tool to visualize where React is reflowing (re-rendering).
 * **React Router** is a tool to control our routing.
 * **Firebase** is a library to host database.
     * Firebase data hierarchy: *collection* (folder) → *document* (essentially JSON objects) → *data*.
 
 
-### Glossary
+## Glossary
 * **Unmounting** means taking something out of the page.
 * **Pure function** means a function that always returns the same thing, given the same arguments; when the function depends on external variables that may change, it is not considered pure; also, it does not produce side effects, actions that change any variable outside of it.
 
