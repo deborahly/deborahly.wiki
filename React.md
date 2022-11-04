@@ -80,7 +80,8 @@ const element = <h1>Hello, {name}</h1>
 * **Redux Store** is a global state management with a different data flow, compared to using contexts; with contexts, first of all we can have multiple contexts co-existing (multiple sources of data), and secondly each component sends their action to a reducer independently, also receiving the new state back independently of one another; with Redux, the actions are dispatched together to all reducers; which update their state value (when applicable) and pass them to be consolidated in the Root Reducer; the new global state is then passed from the Root Reducer to all the components in a single event.  
 * Once we decide which strategy to use (Redux or Context API), we cannot mix both in the same app, because it will harm the comprehension of how the data is stored and managed and undermine the concept of “single source of truth”, on which Redux is based.
 * In Redux, **middlewares** are library helpers that run before an action hits the reducer; so, whenever you dispatch an action, before the action hits the reducer, it hits the middleware first.
-* A **selector function** is a function that will get back what you want from the state.
+* A **selector function** is a function that will get back what you want from the Redux store; we utilize *useSelector()* to use and observe a selector; every time this selector returns a new object, the component will re-render; example [here](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/components/cart-icon/cart-icon.component.tsx#L8-L21).
+
 
 
 
