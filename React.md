@@ -80,8 +80,13 @@ const element = <h1>Hello, {name}</h1>
 * **Redux Store** is a global state management with a different data flow, compared to using contexts; with contexts, first of all we can have multiple contexts co-existing (multiple sources of data), and secondly each component sends their action to a reducer independently, also receiving the new state back independently of one another; with Redux, the actions are dispatched together to all reducers; which update their state value (when applicable) and pass them to be consolidated in the Root Reducer; the new global state is then passed from the Root Reducer to all the components in a single event.  
 * Once we decide which strategy to use (Redux or Context API), we cannot mix both in the same app, because it will harm the comprehension of how the data is stored and managed and undermine the concept of “single source of truth”, on which Redux is based.
 * In Redux, **middlewares** are library helpers that run before an action hits the reducer; so, whenever you dispatch an action, before the action hits the reducer, it hits the middleware first.
-* A **selector function** is a function that will get back what you want from the Redux store; we utilize *useSelector()* to use and observe a selector; every time this selector returns a new object, the component will re-render; example [here](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/components/cart-icon/cart-icon.component.tsx#L8-L21).
-
+* A **selector function** is a function that will get back what you want from the Redux store; we utilize *useSelector()* to use and observe a selector; every time the Root Reducer returns a new object, the selector will get triggered; example [here](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/components/cart-icon/cart-icon.component.tsx#L8-L21).
+* **useSelector()** is a hook (it is hooked to the Redux store) that you pass a selector function, essentially a function that extracts what we want from the store; this selector function on its turn takes the entire state and returns the specific value that we want, possibly after applying some filters; example below:
+```javascript
+const currentUser = useSelector((state) => state.user.currentUser);
+``` 
+* There is an inefficiency in the fact that selectors are triggered every time the Root Reducer is updated, even when the values the selectors observe don’t change at all; a way to go around this inefficiency and run the selectors only when needed is by using the *Reselect* library.
+* Redux-Thunk is a middleware that receives a functions instead of an action (an object with a type and a payload) and then fires a dispatch; the idea behind Redux-Thunk is to abstract some steps of the code, specially async functions coordination
 
 
 
@@ -160,4 +165,17 @@ useEffect(() => {
 ## Glossary
 * **Unmounting** means taking something out of the page.
 * **Pure function** means a function that always returns the same thing, given the same arguments; when the function depends on external variables that may change, it is not considered pure; also, it does not produce side effects, actions that change any variable outside of it.
-
+* **Memoization** is the process where we cache the previous value returned by a pure function, so that if the function input has not changed, the application returns back the same output without running unnecessary code.
+* **Middleware**, in the Redux library, is a function that receives the actions dispatched by the components, performs some action, then calls *next()* to pass on the actions to the reducers; when we have more than one middleware in the Redux structure, the actions will pass from one middleware to another, until the last middleware, before reaching the reducers; middlewares are curry functions that receive, respectively, the store, the next method and the action; example below:
+```javascript
+const loggerMiddleware = store => next => action => {
+  if (!action.type) {
+    return next(action);
+  }
+ 
+  console.log('type: ', action.type);
+  console.log('payload: ', action.payload);
+  console.log('currentState: ', store.getState());
+  console.log('next state: ', store.getState());
+};
+```
