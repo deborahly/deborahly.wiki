@@ -32,7 +32,6 @@ const element = <h1>Hello, {name}</h1>
 * When we use fetch to make requests to an API, it will always return a different array in memory; so, after each fetch return, the component will be re-rendered, the fetch request will be sent out again, and the application will be stuck in a loop; to avoid this situation, we encapsulate the fetch function using the *useEffect()* hook.
 * From React v.18 on, strict mode is doubling the rendering, to gain in precision. 
 
-
 ## Structure
 * React is all about components; we can think of components as self-contained pieces of code that return a visual UI representation, which will then return the actual intended HTML rendered on the page.
 * We can think about the components organized in a tree-like structure, where on the top we have the App component, and on the second level, the different routers of the app, so on and so forth; the components are executed top-down, from parent to children.
@@ -85,10 +84,10 @@ const element = <h1>Hello, {name}</h1>
 ```javascript
 const currentUser = useSelector((state) => state.user.currentUser);
 ``` 
-* There is an inefficiency in the fact that selectors are triggered every time the Root Reducer is updated, even when the values the selectors observe don’t change at all; a way to go around this inefficiency and run the selectors only when needed is by using the *Reselect* library.
-* Redux-Thunk is a middleware that receives a functions instead of an action (an object with a type and a payload) and then fires a dispatch; the idea behind Redux-Thunk is to abstract some steps of the code, specially async functions coordination
-
-
+* There is an inefficiency in the fact that selectors are triggered every time the Root Reducer is updated, even when the values the selectors observe don’t change at all; a way to go around this inefficiency and run the selectors only when needed is by using the **Reselect** library, like [this](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/store/cart/cart.selectors.ts#L9-L12).
+* **Redux-Thunk** is a middleware that receives a function instead of an action (an object with a type and a payload), then fires a dispatch; the idea behind Redux-Thunk is to abstract some steps of the code, specially async functions coordination.
+* **Redux-Saga** is a side effect state management middleware library just like Redux-Thunk, except it allows more patterns (also it is more complex) and receives the action after it reaches the reducers (contrary to the typical middlewares), which means a saga will receive the state after it was updated by the reducers; a saga will pass the action to other sagas, which will pass the action to other middlewares, which will pass the action to the reducers again.
+* We have to choose only one side effect library; so Redux-Thunk and Redux-Saga cannot co-exist in a project.
 
 ## Routes
 * We create route components separately to organize our routes.
@@ -97,7 +96,6 @@ const currentUser = useSelector((state) => state.user.currentUser);
     * The nesting component will be rendered, along with the nested component.
     * The nesting component must define where the nested component will be rendered.
     * The components that are rendered more often should parent the ones that appear fewer times.
-
 
 ## JXS
 * All HTML elements should have a unique key property, like the ID of the data we are putting inside the element; this key is used by the framework to optimize the UI rendering.
@@ -114,6 +112,10 @@ setState(updater[, callback])
 ```
 ### useEffect()
 * The callback function inside *useEffect()* will only be called if a dependency changed; if we leave the dependencies empty, the callback function will only be called once; example [here](https://github.com/deborahly/monster-database/blob/43a3d3e8aaae124b992605ad1b141ef763ba9dae/src/App.tsx#L23-L31).
+### useCallback()
+* We can memoize a function using *useCallback()*, so it is only reinitialized when something has changed (otherwise it will reinitialize every time React renders the component); example [here](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/components/cart-dropdown/cart-dropdown.component.tsx#L19-L21).
+### useMemo()
+* We can memoize the return value of a function using useMemo().
 
 ## Styled-components
 * With the **styled-components** library, we can:
@@ -121,7 +123,6 @@ setState(updater[, callback])
     * Reference one styled-component in another; however, there is no hoisting; the styled-component that is being referenced has to be declared before the styled-component that is referencing.
     * Pass props to the styled-component, just the way we do with regular components.
     * Separate nested styles, or keep them nested; it all depends on the styling strategy.
-
 
 ## Best practices
 * It is best to keep the frontend code and the external servers code separately; this way, whenever the external servers configuration change, we can easily make the necessary adjustments only in one place (in its own util file, for example). 
@@ -153,14 +154,15 @@ useEffect(() => {
 * To transform an asset into a component, do [this](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/components/cart-icon/cart-icon.component.tsx#L4).
 * To define a parameter inside a path, we use a semicolon and the parameter name, like [this](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/routes/shop/shop.component.tsx#L21).
 * When deploying with Netlify, the initial configuration does not know what to return when a route other than */* is being requested to the server, so the page crashes; with SPA, we need then to determine that Netlify web server must always return *index.html* on the file *_redirects*.
-
+* Performance optimization: do it only when you see a performance problem; many processes are already optimized by React under the hood.
+* We can memoize the last rendered result of a component using **React.memo**, if your component renders the same result given the same props, resulting in a performance boost; React will skip rendering the component, and reuse the last rendered result; example [here](https://github.com/deborahly/e-commerce/blob/06d1cb36a85f93b52260a7717183374f21c6a884/src/components/checkout-item/checkout-item.component.tsx#L25).
 
 ## Auxiliary libraries
 * **Paint Flashing** is a tool to visualize where React is reflowing (re-rendering).
 * **React Router** is a tool to control our routing.
 * **Firebase** is a library to host database.
     * Firebase data hierarchy: *collection* (folder) → *document* (essentially JSON objects) → *data*.
-
+* **Stripe** is one of the most popular internet payment services today; however, it only accepts payment requests from a backend environment. 
 
 ## Glossary
 * **Unmounting** means taking something out of the page.
@@ -176,6 +178,13 @@ const loggerMiddleware = store => next => action => {
   console.log('type: ', action.type);
   console.log('payload: ', action.payload);
   console.log('currentState: ', store.getState());
+
+  next(action);
+
   console.log('next state: ', store.getState());
 };
 ```
+* **Generator function** is a function that resembles Async/Await, in the sense that the code is paused whenever it encounters the *yield* keyword, and it only executes after we call *next()*.
+* **Serverless functions** live in the cloud and perform a punctual backend-type action before disappearing.
+* **Clouds** are IT environments that abstract, pool, and share scalable resources across a network; clouds enable cloud computing, which is the act of running workloads within a cloud environment; clouds are a type of PaaS (Platform-as-a-Service), because hardware and an application software platform are provided by another party.
+ 
