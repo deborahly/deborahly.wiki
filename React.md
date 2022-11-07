@@ -28,9 +28,9 @@ const element = <h1>Hello, {name}</h1>
 * React runs the entire functional component every time there is the need to re-render the UI, usually by checking if the setState() function was called passing a new value to a state. 
 * Some functions are recommended to be called just after a component is rendered on the page, such as functions to make an API request; using class components, we can define those functions inside the built-in method *componentDidMount()*, invoked immediately after a component is mounted (inserted into the tree).
 * Making a DOM modification (reflow) is considered very computationally expensive; to mitigate this cost, React generates the virtual DOM, where changes can be made way more effortlessly; once React sees there is a difference between the virtual DOM snapshot (the reflection of the real DOM) and the virtual DOM copy (where changes are applicable), it will apply these differences in the real DOM.
-
 * When we use fetch to make requests to an API, it will always return a different array in memory; so, after each fetch return, the component will be re-rendered, the fetch request will be sent out again, and the application will be stuck in a loop; to avoid this situation, we encapsulate the fetch function using the *useEffect()* hook.
 * From React v.18 on, strict mode is doubling the rendering, to gain in precision. 
+* More on React rendering: [A (Mostly) Complete Guide to React Rendering Behavior](https://blog.isquaredsoftware.com/2020/05/blogged-answers-a-mostly-complete-guide-to-react-rendering-behavior/), [The future of rendering in React](https://prateeksurana.me/blog/future-of-rendering-in-react/)
 
 ## Structure
 * React is all about components; we can think of components as self-contained pieces of code that return a visual UI representation, which will then return the actual intended HTML rendered on the page.
