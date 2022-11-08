@@ -1,4 +1,4 @@
-# The 3 pillars to write good HTML and CSS:
+# The 3 pillars to write good HTML and CSS
 * Responsive design: the app works beautifully across many devices and screen sizes.
 * Maintainable and scalable code: the code is clean and easy-to-understand, so it is easily maintainable and scalable.
 * Web performance: the code is as light as possible, so users do not have to download excessive data; this can be achieved by:
@@ -8,3 +8,49 @@
     * Use a CSS preprocessor (such as Sass)
     * Less images
     * Compress images
+
+# How CSS works
+## How HTML + CSS are processed in the browser
+* The browser loads and parses the HTML code
+* As it parses the HTML code, the browser finds references to CSS stylesheets, and starts loading and parsing them as well
+* The browser builds the Document Object Model - DOM
+* The CSS code parsing includes:
+    * Resolving conflicting CSS declarations, via a concept called *cascade*
+    * Processing the final CSS values, making calculations only possible in the browser
+    * Storing the final CSS values also into a tree-like structure (the CSS Object Model - CSSOM) 
+* The DOM and the CSSOM combined form the *render tree*, which is everything we need to render the page
+* In order to render the page, the browser uses the *visual formatting model*
+## How CSS is parsed
+* The CSS code is composed by a *selector* (what we want to style) and a *declaration block* (the style itself); in the declaration block, each line corresponds to a *declaration*, and each declaration is composed by a *property* and a *declared value* 
+* CSS sources: 
+    * Author/developer (coming from the HTML file)
+    * User (included via the browser) 
+    * Default browser declarations
+### Resolving conflicting CSS declarations (cascade)
+* Cascade is the process of combining different stylesheets and resolving conflicts between different CSS rules and declarations, when more than one rule applies to a certain element
+* Criteria:
+    1. Importance (weight)
+        1. User *!important* declarations
+        2. Author *!important* declarations
+        3. Author declarations
+        4. User declarations
+        5. Default browser declarations
+    2. Selector specificity (counting the number of selector occurrences)
+        1. Inline styles
+        2. IDs
+        3. Classes, pseudo-classes, attribute
+        4. Elements, pseudo-elements
+    3. Order: the last declaration in the code will override all other declarations and will be applied
+* In the example below, the specificities by selector are (0, 1, 2, 2) and (0, 1, 2, 1); therefore, the precedence is resolved only in the last group, winning *yellow* for the *background-color* (the winning value or cascaded value)
+```
+nav#nav a.button:hover {
+    background-color: yellow;
+}
+
+#nav a.button:hover {
+    background-color: pink;
+}
+```
+* The universal selector * has no specificity value (0, 0, 0, 0)
+* It is best practice to avoid the *!important* keyword, instead work on the correct specification of the declarations; following this best practice will lead to a more maintainable code
+* It is also a best practice not to rely on the order of the selectors for the cascade; one exception is when using a 3rd party library; when doing so, we have to make sure to put the author code last, so it overrides the external declarations
