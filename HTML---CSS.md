@@ -54,3 +54,28 @@ nav#nav a.button:hover {
 * The universal selector * has no specificity value (0, 0, 0, 0)
 * It is best practice to avoid the *!important* keyword, instead work on the correct specification of the declarations; following this best practice will lead to a more maintainable code
 * It is also a best practice not to rely on the order of the selectors for the cascade; one exception is when using a 3rd party library; when doing so, we have to make sure to put the author code last, so it overrides the external declarations
+### Processing the final CSS values
+* Order of processing:
+    1. Declared value
+    2. Cascaded value
+    3. Specified value: the default/initial value, or even the inherited value, used when there is no cascaded value
+    4. Computed value: when applicable, the absolute value (in pixels) after conversion from a relative value (i.e., rem, em) or keyword (i.e., orange, auto, larger)
+    5. Used value: the value after calculations based on the rendered layout; this is because many values, like percentages, depend on the parent layout to be calculated in pixels
+    6. Actual value: the rounded value used by the browser, considering browser and device restrictions
+* Browsers specify a *root font-size* for each page, usually 16px
+* How units or percentages are converted to the used value:
+    * % of fonts: relative to parent's font-size
+    * % of lengths: relative to parent's **width**
+    * *em* for fonts: relative to the parent's font-size; one em is 1 time the parent's font-size, in this case
+    * *em* for lengths: relative to the current element's font-size; ; one em is 1 time the current element's font-size, in this case
+    * *rem*: relative to the root font-size; one rem is 1 time the root font-size
+    * *vh*: relative to the viewport; 1 vh is 1% of the viewport height
+    * *vw*: relative to the viewport; 1 vw is 1% of the viewport width
+* Why use em/rem: to build more responsive layouts; just by changing font-sizes we automatically change the length or font-size of other properties
+
+# Units
+* *em* for fonts: relative to the parent's font-size; one em is 1 time the parent's font-size, in this case
+* *em* for lengths: relative to the current element's font-size; one em is 1 time the current element's font-size, in this case
+* *rem*: relative to the root font-size; one rem is 1 time the root font-size
+* *vh*: relative to the viewport; 1 vh is 1% of the viewport height
+* *vw*: relative to the viewport; 1 vw is 1% of the viewport width
