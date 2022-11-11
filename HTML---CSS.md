@@ -20,12 +20,14 @@
     * Storing the final CSS values also into a tree-like structure (the CSS Object Model - CSSOM) 
 * The DOM and the CSSOM combined form the *render tree*, which is everything we need to render the page
 * In order to render the page, the browser uses the *visual formatting model*
+
 ## How CSS is parsed
 * The CSS code is composed by a *selector* (what we want to style) and a *declaration block* (the style itself); in the declaration block, each line corresponds to a *declaration*, and each declaration is composed by a *property* and a *declared value* 
 * CSS sources: 
     * Author/developer (coming from the HTML file)
     * User (included via the browser) 
     * Default browser declarations
+
 ### Resolving conflicting CSS declarations (cascade)
 * Cascade is the process of combining different stylesheets and resolving conflicts between different CSS rules and declarations, when more than one rule applies to a certain element
 * Criteria:
@@ -54,6 +56,7 @@ nav#nav a.button:hover {
 * The universal selector * has no specificity value (0, 0, 0, 0)
 * It is best practice to avoid the *!important* keyword, instead work on the correct specification of the declarations; following this best practice will lead to a more maintainable code
 * It is also a best practice not to rely on the order of the selectors for the cascade; one exception is when using a 3rd party library; when doing so, we have to make sure to put the author code last, so it overrides the external declarations
+
 ### Processing the final CSS values
 * Order of processing:
     1. Declared value
@@ -117,6 +120,7 @@ nav#nav a.button:hover {
     * Occupy only content's space
     * No break line
     * Regular block model applies inside the box
+
 ### Positioning schemes
 * Normal flow
     * Default scheme
@@ -133,6 +137,28 @@ nav#nav a.button:hover {
     * No impact on surrounding text or elements (overlaps can happen)
     * We determine the element's position with *top*, *bottom*, *left* and *right*, in relation to the closest relatively positioned parent
 * Stacking contexts define which element overlaps which, using properties such as *z-index*
+
+# CSS Architecture
+* The think-build-architect mindset:
+    * **Think** about the layout of your page or app before writing code
+    * **Build** your layout in HTML and CSS with a consistent structure for naming classes    
+    * Create a logical **architecture** for CSS code with files and folders
+* For the *think* step, we can use the *component-driven design*, where the layout is conceived by modular building blocks, re-usable across a project, and across different projects, and independent (not dependable on the parent)
+* For the *build* step, we can use *BEM - Block Element Modifier*:
+```html
+<div class="recipe">
+    <div class="recipe__stats">
+        <div class="recipe__stat-name--1">Starts</div>
+        <div class="recipe__stat-name--2">Minutes</div>
+    </div>
+</div>
+```
+    * *Block*: standalone component, meaningful on its own (like a component); in the example above, *recipe*
+    * *Element*: part of a block that has no standalone meaning ; in the example above, *stats* and *stat-name*
+    * *Modifier*: a different version of a block or an element; in the example above, *1* and *2*
+    * This method creates selectors with really low specificity, since we always use classes and they are never nested; by doing so, the code is clear and easy-to-maintain
+* For the *architect* step, we can use the *7-1 pattern*, in which we create 7 different folders for partial Sass files (base, components, layout, pages, themes, abstracts, vendors), and 1 main Sass file to import all other files, and to compile to CSS
+
 # Units
 * *em* for fonts: relative to the parent's font-size; one em is 1 time the parent's font-size, in this case
 * *em* for lengths: relative to the current element's font-size; one em is 1 time the current element's font-size, in this case
