@@ -106,7 +106,33 @@ nav#nav a.button:hover {
     * Regular box model (as shown previously)
     * How to declare a block-level box: *display: block*, *display: flex*, *display: list-item*, *display: table*
     * Elements with display set as *block* by default: *div*, *p*
-
+* Inline boxes:
+    * Live inside the block-level box parent
+    * Occupy only content's space
+    * No break lines
+    * Not possible to declare height/width
+    * Only horizontal padding and margin are acceptable (left/right)
+* Inline-block boxes:
+    * Technically inline elements
+    * Occupy only content's space
+    * No break line
+    * Regular block model applies inside the box
+### Positioning schemes
+* Normal flow
+    * Default scheme
+    * Not floated
+    * Not absolutely positioned
+    * Elements are positioned according to their source order
+    * *position: relative* has the same characteristics 
+* Floats
+    * Element is removed from the normal flow, and positioned as left or as right as possible in its container box
+    * Text and inline elements will wrap around the floated element
+    * The container will not adjust its height to the floated element (this is usually corrected with clearfixes) 
+* Absolute positioning
+    * Element is removed from the normal flow
+    * No impact on surrounding text or elements (overlaps can happen)
+    * We determine the element's position with *top*, *bottom*, *left* and *right*, in relation to the closest relatively positioned parent
+* Stacking contexts define which element overlaps which, using properties such as *z-index*
 # Units
 * *em* for fonts: relative to the parent's font-size; one em is 1 time the parent's font-size, in this case
 * *em* for lengths: relative to the current element's font-size; one em is 1 time the current element's font-size, in this case
