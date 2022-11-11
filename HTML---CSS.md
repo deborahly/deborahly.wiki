@@ -131,7 +131,14 @@ nav#nav a.button:hover {
 * Floats
     * Element is removed from the normal flow, and positioned as left or as right as possible in its container box
     * Text and inline elements will wrap around the floated element
-    * The container will not adjust its height to the floated element (this is usually corrected with clearfixes) 
+    * The container will not adjust its height to the floated element (this is usually corrected with a *clearfix* class)
+```css
+.clearfix::after {
+    display: table;
+    content: "";
+    clear: both;
+}
+``` 
 * Absolute positioning
     * Element is removed from the normal flow
     * No impact on surrounding text or elements (overlaps can happen)
@@ -158,6 +165,19 @@ nav#nav a.button:hover {
     * *Modifier*: a different version of a block or an element; in the example above, *1* and *2*
     * This method creates selectors with really low specificity, since we always use classes and they are never nested; by doing so, the code is clear and easy-to-maintain
 * For the *architect* step, we can use the *7-1 pattern*, in which we create 7 different folders for partial Sass files (base, components, layout, pages, themes, abstracts, vendors), and 1 main Sass file to import all other files, and to compile to CSS
+
+# Sass
+* Sass is a CSS *preprocessor* that adds practicality and cleanness when writing styles
+* Features:
+    * Variables
+    * Nesting
+    * Operators
+    * Partials and imports: to write CSS in different files and import them all into one single file (vanilla CSS now contains this feature)
+    * Mixins: to write reusable pieces of CSS code
+    * Functions: similar to mixins, with the difference that they return a value that can be used later
+    * Extends: to make different selectors inherit declarations that are common to all of them
+    * Control directives: to write complex code using conditionals and loops
+* There are two possible syntaxes: Sass syntax and SCSS syntax (closer to original CSS)
 
 # Units
 * *em* for fonts: relative to the parent's font-size; one em is 1 time the parent's font-size, in this case
