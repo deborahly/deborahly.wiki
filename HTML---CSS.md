@@ -72,6 +72,40 @@ nav#nav a.button:hover {
     * *vh*: relative to the viewport; 1 vh is 1% of the viewport height
     * *vw*: relative to the viewport; 1 vw is 1% of the viewport width
 * Why use em/rem: to build more responsive layouts; just by changing font-sizes we automatically change the length or font-size of other properties
+* We declare the *root font-size* in the html element
+* Inheritance: not all properties are inherited; padding and margin are not; usually font-related properties are; when a property is inherited, it has the same value as the parent's property's computed value (not the declared value); of course, inherited values are only used when there are no declared values; it is also possible to force an inheritance, by using the *inherit* keyword
+
+### The visual formatting model
+* The algorithm that calculates and determines the layout of boxes, for each element in the render tree, determining the final page layout
+* The factors taken into account by the algorithm:
+    * The dimensions of the box (the box model)
+    * The box type: inline, block or inline-block
+    * The positioning scheme (floats and positioning)
+    * The stacking context
+    * Other elements in the render tree
+    * Viewport size, image dimension, etc.
+
+### The box model
+* Elements:
+    * Content: text, image, etc.
+    * Padding: transparent area around the content, inside the box
+    * Border: goes around the padding (and the content)
+    * Margin: area outside the box, between boxes
+    * Fill area: area that gets filled with the background color or background image (content + padding areas)
+* Width and height:    
+    * Total width (default) = right border + right padding + specified width + left padding + left border
+    * Total height (default) = top border + top padding + specified height + bottom padding + border padding
+    * When there is no specified width or height, the visual formatting model will use the content to define these dimensions
+* Border-box:
+    * If we set the box-sizing to *border-box*, the specified width and height will include the content + the padding + the border areas, and not only the content area; therefore, increasing the padding will decrease the content
+    * Total width (border-box) = specified width
+    * Total height (border-box) = specified height
+* Block-level boxes:
+    * 100% of parent's width
+    * Create line breaks before and after the element
+    * Regular box model (as shown previously)
+    * How to declare a block-level box: *display: block*, *display: flex*, *display: list-item*, *display: table*
+    * Elements with display set as *block* by default: *div*, *p*
 
 # Units
 * *em* for fonts: relative to the parent's font-size; one em is 1 time the parent's font-size, in this case
