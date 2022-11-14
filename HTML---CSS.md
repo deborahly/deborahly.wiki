@@ -179,6 +179,24 @@ nav#nav a.button:hover {
     * Control directives: to write complex code using conditionals and loops
 * There are two possible syntaxes: Sass syntax and SCSS syntax (closer to original CSS)
 
+# The 4 principles of responsive web design
+* Fluid layouts
+    * Webpage adaptation to the current viewport width (or even height)
+    * Use of *%/vh/vw* unit instead of px for elements that should adapt to the viewport (usually layout)
+    * Use *max-width* instead of *width*
+* Responsive units
+    * Easy layout scalability 
+    * Use of *rem* unit instead of px for most lengths
+* Flexible images
+    * By default, images don't scale automatically as we change the viewport
+    * Use of % or *max-width* to set image dimensions
+* Media queries
+    * Change of style when reaching a certain viewport width (called *breakpoints*)
+* Layout types
+    *Float layouts
+    * Flexbox
+    * CSS grid
+
 # Units
 * *em* for fonts: relative to the parent's font-size; one em is 1 time the parent's font-size, in this case
 * *em* for lengths: relative to the current element's font-size; one em is 1 time the current element's font-size, in this case
