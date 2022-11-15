@@ -179,7 +179,8 @@ nav#nav a.button:hover {
     * Control directives: to write complex code using conditionals and loops
 * There are two possible syntaxes: Sass syntax and SCSS syntax (closer to original CSS)
 
-# The 4 principles of responsive web design
+# Responsive web design
+## The 4 principles of responsive web design
 * Fluid layouts
     * Webpage adaptation to the current viewport width (or even height)
     * Use of *%/vh/vw* unit instead of px for elements that should adapt to the viewport (usually layout)
@@ -193,9 +194,35 @@ nav#nav a.button:hover {
 * Media queries
     * Change of style when reaching a certain viewport width (called *breakpoints*)
 * Layout types
-    *Float layouts
+    * Float layouts
     * Flexbox
     * CSS grid
+## Media queries
+* *max-width* is used for desktop-first design
+* *min-width* is used for mobile-first design
+* Media queries don't add any specificity to selectors, the precedence is defined by the code order 
+* Mobile websites are lighter and prioritize the content over the aesthetic
+* If the webpage is going to be more used/important/relevant on the desktop, we should go with the desktop-first approach 
+* For media queries, *em* and *rem* are relative to the root font-size, but to the font-size defined by the browser (16px); *em* is what works the best for media queries, according to specialists
+## Flexbox
+* The main idea behind flexbox is to give the container the ability to expand and to shrink elements to best use all the available space
+* Flexbox replaces float layouts, using less, and more readable and logical code, specially for one-dimensional layouts
+* To create a flex container, we set its display to *flex*
+* The main axis is the direction in which the flex items are distributed
+* The cross axis is the perpendicular axis in relation to the main axis
+* Main properties of the flex container:
+    * flex-direction
+    * flex-wrap
+    * justify-content: distribution on the main axis
+    * align-items: distribution on the cross axis
+    * align-content: distribution of rows (when applicable)
+* Main properties of the flex item:
+    * align-self
+    * order
+    * flex-grow
+    * flex-shrink
+    * flex-basis
+    * flex: shortcut for the three previous properties, in that order
 
 # Units
 * *em* for fonts: relative to the parent's font-size; one em is 1 time the parent's font-size, in this case
