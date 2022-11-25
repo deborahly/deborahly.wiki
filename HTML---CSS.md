@@ -211,6 +211,16 @@ nav#nav a.button:hover {
     * flex-basis
     * flex: shortcut for the three previous properties, in that order
 
+# Custom grid with float
+* Standard row max-width is 1140 px
+* To center the row on the page (or rather, to center any block element inside another block element), we can use:
+`margin: 0 auto;`
+* Spaces between rows and between columns are called **gutters**, so **gutter-vertical** and **gutter-horizontal**, respectively
+* When an element has the property **float**, its parent's height will collapse, which means it will have 0 height; in order to correct this, we can use a clearfix class
+
+# Class types
+* Utility classes: they are simple, single-goal classes that have high probability to be re-used across the app
+
 # Units
 * *em* for fonts: relative to the parent's font-size; one em is 1 time the parent's font-size, in this case
 * *em* for lengths: relative to the current element's font-size; one em is 1 time the current element's font-size, in this case
