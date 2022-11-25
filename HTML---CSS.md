@@ -166,19 +166,6 @@ nav#nav a.button:hover {
     * This method creates selectors with really low specificity, since we always use classes and they are never nested; by doing so, the code is clear and easy-to-maintain
 * For the *architect* step, we can use the *7-1 pattern*, in which we create 7 different folders for partial Sass files (base, components, layout, pages, themes, abstracts, vendors), and 1 main Sass file to import all other files, and to compile to CSS
 
-# Sass
-* Sass is a CSS *preprocessor* that adds practicality and cleanness when writing styles
-* Features:
-    * Variables
-    * Nesting
-    * Operators
-    * Partials and imports: to write CSS in different files and import them all into one single file (vanilla CSS now contains this feature)
-    * Mixins: to write reusable pieces of CSS code
-    * Functions: similar to mixins, with the difference that they return a value that can be used later
-    * Extends: to make different selectors inherit declarations that are common to all of them
-    * Control directives: to write complex code using conditionals and loops
-* There are two possible syntaxes: Sass syntax and SCSS syntax (closer to original CSS)
-
 # Responsive web design
 ## The 4 principles of responsive web design
 * Fluid layouts
