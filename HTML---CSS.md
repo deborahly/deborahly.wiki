@@ -217,9 +217,23 @@ nav#nav a.button:hover {
 `margin: 0 auto;`
 * Spaces between rows and between columns are called **gutters**, so **gutter-vertical** and **gutter-horizontal**, respectively
 * When an element has the property **float**, its parent's height will collapse, which means it will have 0 height; in order to correct this, we can use a clearfix class
+* For a float element, we should manipulate its position with **transform**, rather than with margins and paddings
 
 # Class types
 * Utility classes: they are simple, single-goal classes that have high probability to be re-used across the app
+
+# HTML tags
+* <input type="radio">
+    * If two or more radio-type inputs have the same *name*, only one can be selected at a time
+    * Cannot be stylized in CSS; we can go around this by creating a customized button outside the radio-type input
+
+# CSS Properties
+* Opacity: 
+    * When 0, the element is still selectable
+    * Can be animated
+* Visibility: 
+    * When *hidden*, the element is no longer selectable (it is really gone from the page)
+    * Cannot be animated
 
 # Units
 * *em* for fonts: relative to the parent's font-size; one em is 1 time the parent's font-size, in this case
